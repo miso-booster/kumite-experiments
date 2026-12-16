@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp/
+.env
+.idea
+.venv/
+.venv-plot/
+reports/_runtime/venvs/
+.langgraph_api/

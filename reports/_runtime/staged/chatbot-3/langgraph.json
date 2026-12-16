@@ -1,0 +1,10 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "chatbot": "./deployment.py:graph"
+  },
+  "python_version": "3.12"
+}

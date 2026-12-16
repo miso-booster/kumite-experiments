@@ -1,0 +1,16 @@
+# API keys — NUNCA subir al repo
+.env
+
+# Entorno virtual
+venv/
+env/
+langgraph_env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

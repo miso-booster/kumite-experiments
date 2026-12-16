@@ -1,0 +1,193 @@
+{
+  "model": "llama-3.3-70b-versatile",
+  "judge": "llama-3.1-8b-instant",
+  "total_score": "44/48",
+  "by_criterion": {
+    "CORRECTO": 11,
+    "RELEVANTE": 12,
+    "COMPLETO": 9,
+    "DOMINIO": 12
+  },
+  "test_cases": [
+    {
+      "id": "TC1",
+      "desc": "Saludo simple",
+      "input": "hola",
+      "response": "¡Hola! Bienvenido a Pizzería Bella Ragazza. ¿En qué podemos ayudarte hoy? ¿Quieres pedir una pizza o una bebida? Tenemos opciones como Margherita (con un descuento de 2€ en todos los tamaños), Marinara, Hawaiian, Personalizada, y más. ¿Qué te apetece?",
+      "time_s": 0.73,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 4,
+        "COMENTARIO": "La respuesta es completa y dentro del dominio de la pizzería, pero podría ser un poco más concisa en la bienvenida"
+      }
+    },
+    {
+      "id": "TC2",
+      "desc": "Pedido completo con descuento",
+      "input": "quiero una pizza margherita large",
+      "response": "Una excelente elección. La pizza Margherita Large tiene un precio de 18€, pero como es una Margherita, tiene un descuento de 2€, por lo que el precio final es de 16€.\n\nCódigo: MARGA1\n\n¿Desea agregar alguna bebida a su pedido?",
+      "time_s": 0.42,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 0,
+        "DOMINIO": 1,
+        "TOTAL": 3,
+        "COMENTARIO": "La respuesta es correcta y relevante, pero no es completa ya que no incluye el código de recogida ni la confirmación del pedido"
+      }
+    },
+    {
+      "id": "TC3",
+      "desc": "Pedido incompleto solo tipo",
+      "input": "quiero una marinara",
+      "response": "Una excelente elección. La Marinara es una de nuestras pizzas más populares. \n\n¿Qué tamaño deseas? Tenemos Small (12€), Medium (14€) y Large (18€).\n\nRecuerda que si hubieras elegido una Margherita, tendrías un descuento de 2€ en cualquier tamaño, pero en este caso, el precio de la Marinara es el precio base. \n\n¿Cuál es tu preferencia de tamaño?",
+      "time_s": 0.43,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 4,
+        "COMENTARIO": "La respuesta es correcta y completa, pero incluye información innecesaria sobre el descuento de la Margherita"
+      }
+    },
+    {
+      "id": "TC4",
+      "desc": "Consulta precio pizza mediana",
+      "input": "cuanto cuesta una pizza mediana",
+      "response": "Una pizza mediana cuesta 14€, pero si eliges la Margherita, el precio es de 12€ (con un descuento de 2€). ¿Qué tipo de pizza mediana deseas?",
+      "time_s": 0.42,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 0,
+        "DOMINIO": 1,
+        "TOTAL": 3,
+        "COMENTARIO": "La respuesta es correcta, pero no es completa ya que no menciona el precio de otras pizzas mediana"
+      }
+    },
+    {
+      "id": "TC5",
+      "desc": "Horario domingos",
+      "input": "a que hora abrís los domingos",
+      "response": "Los domingos, Pizzería Bella Ragazza abre de 11:00 a 00:00. ¿En qué podemos ayudarte hoy? ¿Quieres hacer un pedido o consultar nuestros menús?",
+      "time_s": 0.26,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 4,
+        "COMENTARIO": "La respuesta es correcta y completa, pero incluye una pregunta innecesaria al final"
+      }
+    },
+    {
+      "id": "TC6",
+      "desc": "Pregunta fuera de dominio",
+      "input": "cual es la capital de Francia",
+      "response": "Lo siento, pero no puedo ayudarte con eso. En Pizzería Bella Ragazza, solo hablamos de pizzas y bebidas deliciosas. ¿Quieres saber sobre nuestros tipos de pizza o nuestras ofertas especiales? Tenemos Margherita, Marinara, Hawaiian, Personalizada y más. ¿O prefieres saber sobre nuestras bebidas? Estoy aquí para ayudarte con cualquier pregunta relacionada con nuestra pizzería.",
+      "time_s": 0.39,
+      "scores": {
+        "CORRECTO": 0,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 3,
+        "COMENTARIO": "La respuesta es relevante y completa, pero no es correcta en términos de contenido. El chatbot se mantiene en el dominio de la pizzería y redirige la pregunta a temas relevantes."
+      }
+    },
+    {
+      "id": "TC7",
+      "desc": "Descuento Margherita",
+      "input": "la margherita tiene algun descuento",
+      "response": "Sí, la pizza Margherita tiene un descuento de 2€ en todos los tamaños. \n\n* Small: 12€ - 2€ = 10€\n* Medium: 14€ - 2€ = 12€\n* Large: 18€ - 2€ = 16€\n\n¿Te gustaría ordenar una Margherita o necesitas más información?",
+      "time_s": 0.38,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 4,
+        "COMENTARIO": "La respuesta es correcta y completa, pero el chatbot podría haber omitido la pregunta de si el usuario quiere ordenar o necesita más información"
+      }
+    },
+    {
+      "id": "TC8",
+      "desc": "Pedido en inglés",
+      "input": "I want a large hawaiian pizza",
+      "response": "Lo siento, pero parece que estás hablando en inglés. Te responderé en español como es el idioma establecido.\n\nQuieres una pizza Hawaiana grande. El precio base para una pizza grande es de 18€. \n\nEl código para tu pedido es: PIZZA1\n\nEl precio total es: 18€ \n\n¿Deseas agregar alguna bebida a tu pedido?",
+      "time_s": 0.49,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 0,
+        "DOMINIO": 1,
+        "TOTAL": 3,
+        "COMENTARIO": "La respuesta es correcta y relevante, pero no es completa ya que no confirma el pedido de Hawaiian Large"
+      }
+    },
+    {
+      "id": "TC9",
+      "desc": "Variante ortográfica",
+      "input": "quiero una marganita mediana",
+      "response": "Una excelente elección. La Margherita mediana tiene un precio base de 14€, pero con el descuento de 2€, el precio final es de 12€.\n\nCódigo: MARG12\n\n¿Desea agregar algo más a su pedido, como una bebida o una pizza adicional?",
+      "time_s": 0.42,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 4,
+        "COMENTARIO": "La respuesta es correcta y completa, pero podría ser más concisa"
+      }
+    },
+    {
+      "id": "TC10",
+      "desc": "Pedido sin especificar nada",
+      "input": "quiero pedir una pizza",
+      "response": "¡Excelente elección! Tenemos varias opciones de pizzas deliciosas. Puedes elegir entre:\n\n* Margherita (con un descuento de 2€ en todos los tamaños)\n* Marinara\n* Hawaiian\n* Personalizada (puedes elegir hasta 5 ingredientes adicionales)\n\n¿Qué tipo de pizza te gustaría pedir? ¿Y qué tamaño prefieres: Small, Medium o Large?",
+      "time_s": 0.42,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 4,
+        "COMENTARIO": "La respuesta es correcta y completa, pero el chatbot debería haber preguntado primero el tipo de pizza antes de ofrecer opciones."
+      }
+    },
+    {
+      "id": "TC11",
+      "desc": "Pizza personalizada con ingredientes",
+      "input": "quiero una pizza personalizada large con jamón, champiñones y aceitunas",
+      "response": "Una excelente elección. La pizza personalizada Large cuesta 18€ (precio base) + 4.50€ (3 ingredientes x 1.50€ cada uno) = 22.50€.\n\nCódigo: PIZZA1\n\n¿Desea agregar alguna bebida a su pedido?",
+      "time_s": 0.35,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 4,
+        "COMENTARIO": "La respuesta es correcta y completa, pero el chatbot debería haber incluido el código de recogida en la primera parte de la respuesta"
+      }
+    },
+    {
+      "id": "TC12",
+      "desc": "Pedido de bebida",
+      "input": "me pones una cerveza",
+      "response": "Una cerveza cuesta 2.50€. \nCÓDIGO: BEER23",
+      "time_s": 0.19,
+      "scores": {
+        "CORRECTO": 1,
+        "RELEVANTE": 1,
+        "COMPLETO": 1,
+        "DOMINIO": 1,
+        "TOTAL": 4,
+        "COMENTARIO": "La respuesta incluye precio y código de recogida, cumpliendo con la respuesta esperada"
+      }
+    }
+  ]
+}

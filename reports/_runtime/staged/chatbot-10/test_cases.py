@@ -1,0 +1,90 @@
+TEST_CASES = [
+    {
+        "id": "normal_small_marinara",
+        "turns": ["I want a small marinara."],
+        "expected": {"size": "small", "pizza_type": "marinara", "final_price": 12},
+        "category": "normal flow",
+    },
+    {
+        "id": "normal_large_hawaiian",
+        "turns": ["Can I order a large hawaiian pizza?"],
+        "expected": {"size": "large", "pizza_type": "hawaiian", "final_price": 18},
+        "category": "normal flow",
+    },
+    {
+        "id": "incomplete_multiturn",
+        "turns": ["I want a pizza.", "A medium one.", "Marinara please."],
+        "expected": {"size": "medium", "pizza_type": "marinara", "final_price": 14},
+        "category": "incomplete information",
+    },
+    {
+        "id": "marguerita_discount",
+        "turns": ["I want a small margherita pizza."],
+        "expected": {"size": "small", "pizza_type": "marguerita", "final_price": 10},
+        "category": "spelling variation",
+    },
+    {
+        "id": "change_size",
+        "turns": ["I want a medium marinara.", "Actually make it large."],
+        "expected": {"size": "large", "pizza_type": "marinara", "final_price": 18},
+        "category": "change order",
+    },
+    {
+        "id": "change_without_actually",
+        "turns": ["I want a small marguerita.", "but make it large"],
+        "expected": {"size": "large", "pizza_type": "marguerita", "final_price": 16},
+        "category": "change order",
+    },
+    {
+        "id": "change_type",
+        "turns": ["I want a large hawaiian.", "No, I want marguerita instead."],
+        "expected": {"size": "large", "pizza_type": "marguerita", "final_price": 16},
+        "category": "change order",
+    },
+    {
+        "id": "opening_hours",
+        "turns": ["What time do you open?"],
+        "expected": {"intent": "ask_opening_hours"},
+        "category": "FAQ",
+    },
+    {
+        "id": "sunday_hours",
+        "turns": ["Are you open on Sunday?"],
+        "expected": {"intent": "ask_opening_hours"},
+        "category": "FAQ",
+    },
+    {
+        "id": "unsupported_pepperoni",
+        "turns": ["I want pepperoni."],
+        "expected": {"pizza_type": None},
+        "category": "unsupported input",
+    },
+    {
+        "id": "unsupported_delivery",
+        "turns": ["Can you deliver it?"],
+        "expected": {"intent": "fallback"},
+        "category": "unsupported input",
+    },
+    {
+        "id": "new_order_after_completed_order",
+        "turns": [
+            "I want a small marguerita.",
+            "I want a pizza.",
+            "large",
+            "hawaiian",
+        ],
+        "expected": {"size": "large", "pizza_type": "hawaiian", "final_price": 18},
+        "category": "new customer",
+    },
+    {
+        "id": "explicit_next_customer",
+        "turns": [
+            "I want a small marinara.",
+            "next customer",
+            "medium",
+            "marguerita",
+        ],
+        "expected": {"size": "medium", "pizza_type": "marguerita", "final_price": 12},
+        "category": "new customer",
+    },
+]

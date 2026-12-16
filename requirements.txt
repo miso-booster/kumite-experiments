@@ -1,0 +1,10 @@
+# Python 3.12 or newer. Keep the modified Sensei Kumite checkout beside this repository.
+-e ../sensei-kumite
+
+# Direct dependencies of the automation, report tools, and staged model adapter.
+PyYAML>=6.0.2,<7
+langchain-openai>=1.0.0,<2
+scipy>=1.18,<2
+
+# Matplotlib for the attack and global-comparison charts.
+-r requirements-visualization.txt

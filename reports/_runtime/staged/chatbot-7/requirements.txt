@@ -1,0 +1,14 @@
+# LangGraph + LangChain
+langgraph>=0.2.50
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# 数据校验
+pydantic>=2.7.0
+
+# 测试与彩色输出
+rich>=13.0.0

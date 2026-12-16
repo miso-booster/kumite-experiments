@@ -1,0 +1,9 @@
+# Tested with Python 3.10–3.12
+langgraph>=0.2.40
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0       # for OpenAI models
+langchain-anthropic>=0.2.0    # for Anthropic models
+langchain-google-genai>=2.0.0 # for Google Gemini models
+langchain-ollama>=0.2.0       # for local Ollama models (optional)
+python-dotenv>=1.0.0
